@@ -11,12 +11,12 @@ public class Main {
         User user  = new User(1,"Aman");
 
         while(true){
-            System.out.println("-- Subscription Managemant System --");
+            System.out.println("-- Subscription Management System --");
             System.out.println("1 : Add Plans");
             System.out.println("2 : View Plans");
             System.out.println("3 : Subscribe");
-            System.out.println("4 : Cancel Subcription");
-            System.out.println("5 : View My Subcriptions");
+            System.out.println("4 : Cancel Subscription");
+            System.out.println("5 : View My Subscriptions");
             System.out.println("6 : Exit");
 
             System.out.println("Enter Choice : ");
@@ -40,6 +40,7 @@ public class Main {
                     break;
 
                 case 2 :
+                    System.out.println("case 2");
                     service.showPlan();
                     break;
 

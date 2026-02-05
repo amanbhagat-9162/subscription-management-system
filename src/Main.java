@@ -90,11 +90,11 @@ public class Main {
         SubscriptionService service = new SubscriptionService();
 
         // sample users
-        User u1 = new User(1,"Aman",Priority.HIGH);
-        User u2 = new User(2,"Ravi",Priority.MEDIUM);
+//        User u1 = new User(1,"Aman",Priority.HIGH);
+//        User u2 = new User(2,"Ravi",Priority.MEDIUM);
 
-        Database.users.add(u1);
-        Database.users.add(u2);
+//        Database.users.add(u1);
+//        Database.users.add(u2);
 
         while(true){
 
@@ -105,7 +105,10 @@ public class Main {
             System.out.println("4. Get Plans By User Id");
             System.out.println("5. Highest Revenue Subscription");
             System.out.println("6. Average Users Per Subscription");
-            System.out.println("7. Exit");
+            System.out.println("7. Get Plans Between Dates");
+            System.out.println("8. Get Plans Between Dates (ASC/DESC)");
+            System.out.println("9. Exit");
+
 
             System.out.print("Enter choice: ");
             int choice = sc.nextInt();
@@ -221,8 +224,45 @@ public class Main {
 
                     System.out.println("Average: "+avg);
                     break;
-
                 case 7:
+                    System.out.print("Enter start date (yyyy-mm-dd): ");
+                    String s1 = sc.next();
+                    System.out.print("Enter end date (yyyy-mm-dd): ");
+                    String s2 = sc.next();
+
+                    LocalDate start = LocalDate.parse(s1);
+                    LocalDate end = LocalDate.parse(s2);
+
+                    List<Plan> plansBetween =
+                            service.getPlansBetweenDates(start, end);
+
+                    for (Plan p : plansBetween) {
+                        System.out.println(p);
+                    }
+                    break;
+                case 8:
+                    System.out.print("Enter start date (yyyy-mm-dd): ");
+                    String d1 = sc.next();
+                    System.out.print("Enter end date (yyyy-mm-dd): ");
+                    String d2 = sc.next();
+
+                    System.out.print("Enter order (ASC/DESC): ");
+                    String order = sc.next().toUpperCase();
+
+                    boolean asc = order.equals("ASC");
+
+                    LocalDate st = LocalDate.parse(d1);
+                    LocalDate en = LocalDate.parse(d2);
+
+                    List<Plan> sortedPlans =
+                            service.getPlansBetweenDatesSorted(st, en, asc);
+
+                    for (Plan p : sortedPlans) {
+                        System.out.println(p);
+                    }
+                    break;
+
+                case 9:
                     System.out.println("Thank you!");
                     System.exit(0);
 

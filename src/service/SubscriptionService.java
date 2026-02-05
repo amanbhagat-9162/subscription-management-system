@@ -135,6 +135,23 @@ public class SubscriptionService {
 
         return list;
     }
+    public List<Plan> getPlansBetweenDatesSorted(
+            LocalDate start,
+            LocalDate end,
+            boolean ascending) {
+
+        List<Plan> result = getPlansBetweenDates(start, end);
+
+        result.sort((p1, p2) -> {
+            if (ascending)
+                return p1.getCreatedDate().compareTo(p2.getCreatedDate());
+            else
+                return p2.getCreatedDate().compareTo(p1.getCreatedDate());
+        });
+
+        return result;
+    }
+
 
     // PRIORITY USERS BETWEEN DATES
     public List<User> getPriorityUsers(LocalDate start, LocalDate end) {
